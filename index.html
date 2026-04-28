@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Free System Check – All Star Irrigation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green-dark:  #1a3a2a;
+      --green-mid:   #2d6a4f;
+      --green-light: #40916c;
+      --lime:        #b7e4c7;
+      --gold:        #e9c46a;
+      --gold-dark:   #c9a227;
+      --cream:       #f8f5ee;
+      --text:        #1a2418;
+      --text-muted:  #4a5e45;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--green-dark);
+      color: var(--cream);
+      overflow-x: hidden;
+    }
+
+    /* ── HERO ─────────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* animated water-drop background */
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 70% 40%, rgba(64,145,108,.25) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 80% at 20% 80%, rgba(45,106,79,.3) 0%, transparent 60%);
+      animation: pulse 8s ease-in-out infinite alternate;
+    }
+
+    @keyframes pulse {
+      from { opacity: .7; transform: scale(1); }
+      to   { opacity: 1;  transform: scale(1.04); }
+    }
+
+    /* sprinkler arc SVG overlay */
+    .sprinkler-arc {
+      position: absolute;
+      right: -60px; bottom: -40px;
+      width: 420px; height: 420px;
+      opacity: .08;
+      animation: spin 24s linear infinite;
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    /* ── NAV ──────────────────────────────────── */
+    nav {
+      position: relative; z-index: 10;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.4rem 6%;
+      border-bottom: 1px solid rgba(183,228,199,.12);
+    }
+
+    .logo-wrap {
+      display: flex; align-items: center; gap: .75rem;
+    }
+
+    .logo-star {
+      width: 40px; height: 40px;
+      background: var(--gold);
+      clip-path: polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
+      flex-shrink: 0;
+    }
+
+    .logo-text {
+      line-height: 1.1;
+    }
+
+    .logo-text strong {
+      display: block;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.35rem;
+      letter-spacing: .06em;
+      color: var(--cream);
+    }
+
+    .logo-text span {
+      font-size: .72rem;
+      text-transform: uppercase;
+      letter-spacing: .14em;
+      color: var(--lime);
+    }
+
+    .nav-badge {
+      background: rgba(233,196,106,.15);
+      border: 1px solid rgba(233,196,106,.4);
+      color: var(--gold);
+      font-size: .72rem;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: .45rem 1rem;
+      border-radius: 2px;
+    }
+
+    /* ── MAIN CONTENT ─────────────────────────── */
+    .hero-body {
+      position: relative; z-index: 10;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center;
+      padding: 4rem 6% 2rem;
+      gap: 1.5rem;
+    }
+
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: rgba(183,228,199,.1);
+      border: 1px solid rgba(183,228,199,.25);
+      border-radius: 2px;
+      padding: .45rem 1.1rem;
+      font-size: .76rem;
+      font-weight: 600;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--lime);
+      animation: fadeDown .7s ease both;
+    }
+
+    .dot {
+      width: 6px; height: 6px;
+      background: var(--gold);
+      border-radius: 50%;
+      animation: blink 2s ease-in-out infinite;
+    }
+
+    @keyframes blink {
+      0%,100% { opacity: 1; }
+      50%      { opacity: .2; }
+    }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3.4rem, 9vw, 7rem);
+      line-height: .95;
+      letter-spacing: .02em;
+      color: var(--cream);
+      animation: fadeUp .8s .15s ease both;
+    }
+
+    h1 em {
+      font-style: normal;
+      color: var(--gold);
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .value-pill {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 1rem;
+      padding: .45rem 1.4rem;
+      border-radius: 2px;
+      letter-spacing: .04em;
+      animation: fadeUp .8s .25s ease both;
+    }
+
+    .value-pill s {
+      opacity: .5;
+      font-weight: 400;
+    }
+
+    .subhead {
+      max-width: 560px;
+      font-size: 1.15rem;
+      font-weight: 300;
+      color: rgba(248,245,238,.75);
+      line-height: 1.6;
+      animation: fadeUp .8s .35s ease both;
+    }
+
+    /* ── CTA FORM ─────────────────────────────── */
+    .cta-card {
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(183,228,199,.18);
+      border-radius: 6px;
+      padding: 2.2rem 2.4rem;
+      width: 100%;
+      max-width: 480px;
+      animation: fadeUp .8s .45s ease both;
+      backdrop-filter: blur(8px);
+    }
+
+    .cta-card h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.6rem;
+      letter-spacing: .06em;
+      color: var(--cream);
+      margin-bottom: 1.4rem;
+    }
+
+    .form-row { display: flex; flex-direction: column; gap: 1rem; }
+
+    .form-group { display: flex; flex-direction: column; gap: .35rem; }
+
+    .form-group label {
+      font-size: .76rem;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--lime);
+    }
+
+    .form-group input,
+    .form-group select {
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(183,228,199,.2);
+      border-radius: 3px;
+      color: var(--cream);
+      font-family: 'DM Sans', sans-serif;
+      font-size: .95rem;
+      padding: .75rem 1rem;
+      width: 100%;
+      transition: border-color .2s, background .2s;
+      appearance: none;
+    }
+
+    .form-group input::placeholder { color: rgba(248,245,238,.35); }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: var(--gold);
+      background: rgba(233,196,106,.07);
+    }
+
+    .form-group select option { background: var(--green-dark); }
+
+    .btn-cta {
+      display: flex; align-items: center; justify-content: center; gap: .6rem;
+      width: 100%;
+      padding: 1.05rem;
+      background: var(--gold);
+      color: var(--text);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.3rem;
+      letter-spacing: .12em;
+      border: none; border-radius: 3px;
+      cursor: pointer;
+      transition: background .2s, transform .15s, box-shadow .2s;
+      margin-top: .5rem;
+    }
+
+    .btn-cta:hover {
+      background: var(--gold-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(233,196,106,.35);
+    }
+
+    .btn-cta:active { transform: translateY(0); }
+
+    .btn-cta svg { width: 18px; height: 18px; }
+
+    .privacy-note {
+      text-align: center;
+      font-size: .72rem;
+      color: rgba(248,245,238,.35);
+      margin-top: .85rem;
+    }
+
+    /* ── TRUST STRIP ──────────────────────────── */
+    .trust-strip {
+      position: relative; z-index: 10;
+      display: flex; align-items: center; justify-content: center;
+      flex-wrap: wrap; gap: 2.5rem;
+      padding: 1.8rem 6%;
+      border-top: 1px solid rgba(183,228,199,.1);
+      animation: fadeUp .8s .55s ease both;
+    }
+
+    .trust-item {
+      display: flex; align-items: center; gap: .6rem;
+      font-size: .82rem;
+      font-weight: 500;
+      color: rgba(248,245,238,.65);
+    }
+
+    .trust-item svg {
+      width: 18px; height: 18px;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    /* ── WHAT'S INCLUDED ──────────────────────── */
+    .section {
+      padding: 5rem 6%;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: .76rem;
+      font-weight: 600;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: .75rem;
+    }
+
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.2rem, 5vw, 3.4rem);
+      line-height: 1;
+      letter-spacing: .04em;
+      color: var(--cream);
+      margin-bottom: 3rem;
+    }
+
+    .checks-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.4rem;
+    }
+
+    .check-card {
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(183,228,199,.14);
+      border-radius: 4px;
+      padding: 1.5rem 1.6rem;
+      transition: border-color .25s, background .25s, transform .25s;
+    }
+
+    .check-card:hover {
+      border-color: rgba(233,196,106,.4);
+      background: rgba(233,196,106,.05);
+      transform: translateY(-3px);
+    }
+
+    .check-icon {
+      width: 38px; height: 38px;
+      background: rgba(183,228,199,.12);
+      border-radius: 3px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1rem;
+      font-size: 1.25rem;
+    }
+
+    .check-card h3 {
+      font-size: .95rem;
+      font-weight: 600;
+      color: var(--cream);
+      margin-bottom: .4rem;
+    }
+
+    .check-card p {
+      font-size: .83rem;
+      color: rgba(248,245,238,.55);
+      line-height: 1.55;
+    }
+
+    /* ── SOCIAL PROOF ─────────────────────────── */
+    .reviews-wrap {
+      padding: 4rem 6%;
+      background: rgba(255,255,255,.02);
+      border-top: 1px solid rgba(183,228,199,.08);
+      border-bottom: 1px solid rgba(183,228,199,.08);
+    }
+
+    .reviews-inner {
+      max-width: 1100px; margin: 0 auto;
+    }
+
+    .stats-row {
+      display: flex; flex-wrap: wrap; gap: 2rem;
+      margin-bottom: 3rem;
+    }
+
+    .stat {
+      flex: 1; min-width: 140px;
+    }
+
+    .stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3.5rem;
+      line-height: 1;
+      color: var(--gold);
+    }
+
+    .stat-label {
+      font-size: .8rem;
+      color: rgba(248,245,238,.55);
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      margin-top: .3rem;
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .review-card {
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(183,228,199,.12);
+      border-radius: 4px;
+      padding: 1.4rem;
+    }
+
+    .stars { color: var(--gold); font-size: .9rem; margin-bottom: .8rem; }
+
+    .review-text {
+      font-size: .88rem;
+      color: rgba(248,245,238,.7);
+      line-height: 1.6;
+      font-style: italic;
+      margin-bottom: .9rem;
+    }
+
+    .reviewer {
+      font-size: .78rem;
+      font-weight: 600;
+      color: var(--lime);
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+
+    /* ── FINAL CTA BANNER ─────────────────────── */
+    .final-cta {
+      padding: 5rem 6%;
+      text-align: center;
+      background: linear-gradient(135deg, rgba(45,106,79,.4) 0%, rgba(26,58,42,.6) 100%);
+      border-top: 1px solid rgba(183,228,199,.12);
+    }
+
+    .final-cta h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.4rem, 6vw, 4.5rem);
+      line-height: .95;
+      letter-spacing: .04em;
+      margin-bottom: 1.2rem;
+    }
+
+    .final-cta p {
+      max-width: 480px;
+      margin: 0 auto 2rem;
+      font-size: 1rem;
+      color: rgba(248,245,238,.65);
+    }
+
+    .btn-final {
+      display: inline-flex; align-items: center; gap: .7rem;
+      background: var(--gold);
+      color: var(--text);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.4rem;
+      letter-spacing: .12em;
+      padding: 1.1rem 2.5rem;
+      border-radius: 3px;
+      text-decoration: none;
+      transition: background .2s, transform .15s, box-shadow .2s;
+    }
+
+    .btn-final:hover {
+      background: var(--gold-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 32px rgba(233,196,106,.4);
+    }
+
+    .phone-big {
+      display: block;
+      margin-top: 1.2rem;
+      font-size: 1.6rem;
+      font-family: 'Bebas Neue', sans-serif;
+      letter-spacing: .1em;
+      color: var(--cream);
+      text-decoration: none;
+      opacity: .85;
+      transition: opacity .2s;
+    }
+    .phone-big:hover { opacity: 1; color: var(--gold); }
+
+    /* ── FOOTER ───────────────────────────────── */
+    footer {
+      padding: 1.4rem 6%;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1rem;
+      border-top: 1px solid rgba(183,228,199,.08);
+      font-size: .75rem;
+      color: rgba(248,245,238,.35);
+    }
+
+    footer a { color: inherit; text-decoration: none; }
+    footer a:hover { color: var(--lime); }
+
+    /* ── SUCCESS MODAL ────────────────────────── */
+    .modal-overlay {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,.7);
+      backdrop-filter: blur(6px);
+      z-index: 100;
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; pointer-events: none;
+      transition: opacity .3s;
+    }
+
+    .modal-overlay.active { opacity: 1; pointer-events: all; }
+
+    .modal {
+      background: var(--green-dark);
+      border: 1px solid rgba(183,228,199,.25);
+      border-radius: 8px;
+      padding: 3rem;
+      max-width: 420px;
+      text-align: center;
+      transform: scale(.9);
+      transition: transform .3s;
+    }
+
+    .modal-overlay.active .modal { transform: scale(1); }
+
+    .modal-check {
+      width: 60px; height: 60px;
+      background: rgba(183,228,199,.15);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 1.2rem;
+      font-size: 1.8rem;
+    }
+
+    .modal h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      letter-spacing: .06em;
+      margin-bottom: .8rem;
+      color: var(--gold);
+    }
+
+    .modal p {
+      font-size: .93rem;
+      color: rgba(248,245,238,.7);
+      line-height: 1.6;
+    }
+
+    .modal-close {
+      margin-top: 1.8rem;
+      display: inline-block;
+      background: var(--gold);
+      color: var(--text);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.1rem;
+      letter-spacing: .1em;
+      padding: .7rem 2rem;
+      border: none; border-radius: 3px;
+      cursor: pointer;
+    }
+
+    /* ── RESPONSIVE ───────────────────────────── */
+    @media (max-width: 600px) {
+      .cta-card { padding: 1.6rem 1.4rem; }
+      .trust-strip { gap: 1.2rem; }
+      .stat-num { font-size: 2.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- SUCCESS MODAL -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <div class="modal-check">✅</div>
+    <h3>You're All Set!</h3>
+    <p>We'll call you within one business day to schedule your <strong>FREE $249 system check</strong>. Keep your eyes open for our number: <strong>(843) 457-0909</strong>.</p>
+    <button class="modal-close" onclick="document.getElementById('modal').classList.remove('active')">Got It — Thanks!</button>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <svg class="sprinkler-arc" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="100" cy="100" r="80" stroke="white" stroke-width="1"/>
+    <circle cx="100" cy="100" r="55" stroke="white" stroke-width="1"/>
+    <circle cx="100" cy="100" r="30" stroke="white" stroke-width="1"/>
+    <line x1="100" y1="10" x2="100" y2="190" stroke="white" stroke-width="1"/>
+    <line x1="10"  y1="100" x2="190" y2="100" stroke="white" stroke-width="1"/>
+    <line x1="29"  y1="29"  x2="171" y2="171" stroke="white" stroke-width=".7"/>
+    <line x1="171" y1="29"  x2="29"  y2="171" stroke="white" stroke-width=".7"/>
+  </svg>
+
+  <nav>
+    <div class="logo-wrap">
+      <div class="logo-star"></div>
+      <div class="logo-text">
+        <strong>All Star Irrigation</strong>
+        <span>Veteran Owned &amp; Operated</span>
+      </div>
+    </div>
+    <div class="nav-badge">🇺🇸 Veteran Owned</div>
+  </nav>
+
+  <div class="hero-body">
+    <div class="eyebrow"><span class="dot"></span> Limited Time Offer — Free for Homeowners</div>
+    <h1>Is Your System<br><em>Costing You Money?</em></h1>
+    <div class="value-pill">FREE System Check &nbsp;·&nbsp; <s>$249 Value</s></div>
+    <p class="subhead">Most irrigation systems develop costly leaks, misfires, and inefficiencies within 5 years. Our certified techs will inspect every head, valve, and zone — on us.</p>
+
+    <div class="cta-card">
+      <h2>Claim Your Free Check</h2>
+      <div class="form-row" id="ctaForm">
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" id="fname" placeholder="First &amp; Last Name" />
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" id="fphone" placeholder="(843) 555-0000" />
+        </div>
+        <div class="form-group">
+          <label>Address / Area</label>
+          <input type="text" id="faddress" placeholder="Street address or neighborhood" />
+        </div>
+        <div class="form-group">
+          <label>Best Time to Call</label>
+          <select id="ftime">
+            <option value="">— Select a time —</option>
+            <option>Morning (8am–12pm)</option>
+            <option>Afternoon (12pm–5pm)</option>
+            <option>Evening (5pm–7pm)</option>
+          </select>
+        </div>
+        <button class="btn-cta" onclick="submitForm()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          Get My Free $249 Check
+        </button>
+        <p class="privacy-note">🔒 No spam. No obligation. We'll call to schedule — that's it.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="trust-strip">
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01z"/></svg>
+      34 Five-Star Reviews
+    </div>
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+      25 Years of Experience
+    </div>
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      100+ Happy Customers
+    </div>
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      Licensed &amp; Insured
+    </div>
+  </div>
+</section>
+
+<!-- WHAT'S INCLUDED -->
+<div class="section">
+  <p class="section-label">What We Inspect</p>
+  <h2 class="section-title">A $249 Check — Yours Free</h2>
+  <div class="checks-grid">
+    <div class="check-card">
+      <div class="check-icon">💧</div>
+      <h3>Sprinkler Head Audit</h3>
+      <p>We test every head for proper coverage, clogging, and breakage — no soggy spots, no dry patches.</p>
+    </div>
+    <div class="check-card">
+      <div class="check-icon">🔧</div>
+      <h3>Valve &amp; Pressure Test</h3>
+      <p>Low or high pressure destroys systems silently. We measure and document each zone's performance.</p>
+    </div>
+    <div class="check-card">
+      <div class="check-icon">⚡</div>
+      <h3>Controller Programming</h3>
+      <p>Is your timer wasting water? We review your schedule and suggest adjustments for the season.</p>
+    </div>
+    <div class="check-card">
+      <div class="check-icon">🌱</div>
+      <h3>Zone Coverage Check</h3>
+      <p>We walk every zone to confirm full, even coverage — protecting your lawn and landscaping investment.</p>
+    </div>
+    <div class="check-card">
+      <div class="check-icon">🚰</div>
+      <h3>Leak Detection</h3>
+      <p>Underground leaks inflate your water bill silently. We use flow-rate checks to catch them early.</p>
+    </div>
+    <div class="check-card">
+      <div class="check-icon">📋</div>
+      <h3>Written Findings Report</h3>
+      <p>You get a clear summary of what we found — no upsell pressure, just honest professional feedback.</p>
+    </div>
+  </div>
+</div>
+
+<!-- SOCIAL PROOF -->
+<div class="reviews-wrap">
+  <div class="reviews-inner">
+    <p class="section-label">What Customers Say</p>
+    <div class="stats-row">
+      <div class="stat"><div class="stat-num">34</div><div class="stat-label">Five-Star Reviews</div></div>
+      <div class="stat"><div class="stat-num">25</div><div class="stat-label">Years of Experience</div></div>
+      <div class="stat"><div class="stat-num">100+</div><div class="stat-label">Satisfied Customers</div></div>
+      <div class="stat"><div class="stat-num">$0</div><div class="stat-label">Cost for Your Check</div></div>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"All Star came out and found a slow leak I'd been paying for over two years. They fixed it same day. Couldn't believe what I'd been wasting on my water bill."</p>
+        <div class="reviewer">— Mike T., Myrtle Beach</div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"They showed up on time, knew exactly what they were doing, and left my yard cleaner than when they arrived. True professionals — you can tell these guys care."</p>
+        <div class="reviewer">— Sarah K., Conway</div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"I've used other irrigation companies before. All Star is a different level. Meticulous, honest, and no surprise charges. They've earned a customer for life."</p>
+        <div class="reviewer">— David R., Pawleys Island</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FINAL CTA -->
+<div class="final-cta">
+  <h2>Don't Let a Broken System<br>Kill Your Lawn</h2>
+  <p>Spots, dead zones, and high water bills are signs of a system in distress. Catch it early — before it costs you thousands.</p>
+  <a href="tel:8434570909" class="btn-final">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 8.91a16 16 0 0 0 6 6l.76-.76a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 21.73 17z"/></svg>
+    Call (843) 457-0909
+  </a>
+  <a href="#ctaForm" class="phone-big" onclick="document.getElementById('fname').focus(); return false;">Or fill out the form above ↑</a>
+</div>
+
+<footer>
+  <span>© 2025 All Star Irrigation · Veteran Owned &amp; Operated</span>
+  <a href="https://www.allstarirrigated.com" target="_blank">allstarirrigated.com</a>
+  <a href="tel:8434570909">(843) 457-0909</a>
+</footer>
+
+<script>
+  function submitForm() {
+    const name  = document.getElementById('fname').value.trim();
+    const phone = document.getElementById('fphone').value.trim();
+    if (!name || !phone) {
+      alert('Please enter your name and phone number so we can reach you!');
+      return;
+    }
+    // In production, POST to your backend here
+    document.getElementById('modal').classList.add('active');
+  }
+
+  // Scroll-triggered fade-in for cards
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: .15 });
+
+  document.querySelectorAll('.check-card, .review-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(18px)';
+    el.style.transition = 'opacity .55s ease, transform .55s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
